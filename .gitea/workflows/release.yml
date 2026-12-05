@@ -7,12 +7,12 @@ on:
 jobs:
   tag:
     name: Tag release
-    uses: https://git.tainton.uk/actions/gha-workflows/.gitea/workflows/release-with-tag.yaml@main
+    uses: https://git.tainton.uk/actions/actions-workflows/.gitea/workflows/release-with-tag.yaml@main
 
   create_release:
     name: Create Release
     needs: tag
-    uses: actions/gha-workflows/.gitea/workflows/create-release-preexisting-tag.yaml@main
+    uses: actions/actions-workflows/.gitea/workflows/create-release-preexisting-tag.yaml@main
     with:
       tag: ${{ needs.tag.outputs.tag_name }}
       body: ${{ needs.tag.outputs.changelog }}
@@ -22,7 +22,7 @@ jobs:
   create_docker:
     name: Publish Docker Images
     needs: [tag, create_release]
-    uses: actions/gha-workflows/.gitea/workflows/build-push-docker.yml@main
+    uses: actions/actions-workflows/.gitea/workflows/build-push-docker.yml@main
     with:
       release: ${{ needs.tag.outputs.tag_name }}
       registry: ${{ vars.PACKAGES_REGISTRY_URL }}
